@@ -9,8 +9,9 @@ export default function HomeClient() {
     const sendMessage = async () => {
         if (!message.trim()) return;
         const userMsg = { role: "user", text: message };
-        setChat((prev) => [...prev, userMsg]);
+        setMessage("");
         setLoading(true);
+        setChat((prev) => [...prev, userMsg]);
         const res = await fetch("/api/chat",{
           method:"POST",
           headers:{
@@ -23,7 +24,7 @@ export default function HomeClient() {
                 ...prev,
                 { role: "ai", text: data.reply }
             ]);
-            setMessage("");
+        
         setLoading(false);
         
       };
