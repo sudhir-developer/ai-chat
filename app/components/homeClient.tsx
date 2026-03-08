@@ -44,14 +44,15 @@ export default function HomeClient() {
       
 
   return (
-<div className="grid grid-cols-[25%_75%] min-h-screen">
+    <div className="chatBox">
+<div className="grid grid-cols-1 md:grid-cols-[25%_75%] min-h-screen">
   <div className="bg-gray-100 p-6">
    <p className="logo animated-text">Sudhir Kumar Patel</p>
    <p className="designation">Front End Engineer</p>
   </div>
+
   <div className="p-6">
     <h1 className="text-xl font-bold mb-4">Chat with AI</h1>
-    
       {chat.map((msg, i) => (
           <div key={i} className={`p-3 rounded-lg  w-fit mb-3 ${
             msg.role === "user"
@@ -98,6 +99,6 @@ export default function HomeClient() {
       </div>
   </div>
 </div>
-
+</div>
   );
 }
